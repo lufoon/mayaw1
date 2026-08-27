@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FMIS V4.1 手機互動預覽</title>
+<style>
+:root{--bg:#061421;--panel:#0d2238;--panel2:#102b45;--line:#315b78;--txt:#f4f8fc;--muted:#96aec4;--cyan:#43d8d1;--green:#42d890;--amber:#ffc857;--red:#ff7474;--blue:#61adff;--violet:#a78bfa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:"Microsoft JhengHei","Segoe UI",sans-serif}
+header{padding:18px 18px 13px;background:#071a2b;border-bottom:1px solid var(--line)}
+h1{font-size:24px;line-height:1.3;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.5}.badge{display:inline-block;border:1px solid #37617c;border-radius:20px;padding:7px 10px;margin-top:10px;font-size:12px}
+nav{position:sticky;top:0;z-index:30;display:flex;gap:7px;overflow-x:auto;padding:10px 12px;background:#071a2bf7;border-bottom:1px solid #173b56;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{border:1px solid transparent;background:#102c47;color:#c6d5e2;padding:10px 13px;border-radius:9px;font-weight:800;white-space:nowrap;font-size:14px}nav button.active{background:#176080;color:white;border-color:#2b7798}
+main{padding:12px 12px 80px}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.full{grid-column:1/-1}
+.card{background:linear-gradient(180deg,#102942,#0b2035);border:1px solid var(--line);border-radius:13px;padding:13px;overflow:hidden}.label{font-size:12px;color:var(--muted);line-height:1.4}.value{font-size:25px;font-weight:900;margin-top:5px;line-height:1.15}.section{font-size:18px;font-weight:900;margin-bottom:10px}.note{font-size:12px;color:var(--muted);line-height:1.6}.c{color:var(--cyan)}.g{color:var(--green)}.a{color:var(--amber)}.r{color:var(--red)}
+.formula{background:#091c2e;border:1px dashed #416b88;border-radius:9px;padding:10px;margin-top:8px;font-size:12px;line-height:1.65}
+.stack{display:flex;height:34px;border-radius:9px;overflow:hidden;background:#20384d;margin:12px 0}.seg{display:flex;align-items:center;justify-content:center;color:#07131e;font-size:10px;font-weight:900}.va{background:var(--cyan)}.nva{background:var(--blue)}.support{background:var(--violet)}.idle{background:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:540px}th,td{padding:9px 7px;border-bottom:1px solid #294b65;text-align:right}th:first-child,td:first-child{text-align:left}th{color:#abc1d4}.scroll{overflow-x:auto}
+.issue{background:#102b45;border:1px solid #365c76;border-left:4px solid var(--red);border-radius:10px;padding:11px;margin:8px 0}.issue b{font-size:14px}.issue p{font-size:12px;color:#c0d0de;line-height:1.55;margin:6px 0 0}
+.toolbar{display:flex;gap:7px;overflow:auto;margin-bottom:10px}.toolbar button{background:#102c47;border:1px solid #315b78;color:white;padding:9px 11px;border-radius:8px;white-space:nowrap}
+.bar{height:12px;background:#1e3a50;border-radius:7px;overflow:hidden;margin-top:7px}.bar>span{display:block;height:100%;background:var(--cyan)}
+.action{border-left-color:var(--amber)}.status{display:inline-block;border-radius:15px;padding:4px 7px;font-size:11px;background:#183d56;color:#d9e7f1}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#071a2bf5;border-top:1px solid #31516a;padding-bottom:env(safe-area-inset-bottom);z-index:40}.bottomnav button{background:none;border:0;color:#9db3c7;padding:9px 2px 8px;font-size:10px}.bottomnav button b{display:block;font-size:18px;margin-bottom:2px}.bottomnav button.active{color:var(--cyan)}
+@media(min-width:900px){main{max-width:1400px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}.bottomnav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>IEI Factory Management Intelligence System</h1>
+<div class="sub">V4.1｜手機互動預覽版｜所有主要選單皆可切換</div>
+<div class="badge">離線 UI Prototype｜不連 MES</div>
+</header>
+
+<nav id="topnav">
+<button class="active" data-page="home">主管戰情</button>
+<button data-page="hours">人力工時</button>
+<button data-page="value">VA / NVA</button>
+<button data-page="eff">量產效率</button>
+<button data-page="nstd">NSTD／重工／RMA</button>
+<button data-page="cost">成本趨勢</button>
+<button data-page="loss">責任／Loss</button>
+<button data-page="line">線別 Drill-down</button>
+<button data-page="action">改善閉環</button>
+<button data-page="validation">KPI 驗證</button>
+<button data-page="ai">智能助理</button>
+<button data-page="settings">基本設定</button>
+</nav>
+
+<main>
+<section class="page active" id="home">
+<div class="grid">
+<div class="card"><div class="label">Factory Health</div><div class="value c">93.1</div></div>
+<div class="card"><div class="label">生產有效率</div><div class="value g">66.18%</div><div class="note">Validation</div></div>
+<div class="card"><div class="label">VA增值工時占比</div><div class="value g">69.28%</div></div>
+<div class="card"><div class="label">NVA有效工時占比</div><div class="value a">19.23%</div></div>
+<div class="card"><div class="label">Idle／Loss占比</div><div class="value r">7.50%</div></div>
+<div class="card"><div class="label">Data Confidence</div><div class="value c">77%</div></div>
+<div class="card"><div class="label">NVA＋Loss標準資源成本</div><div class="value a">NT$ 18.60M</div></div>
+<div class="card"><div class="label">Open Action</div><div class="value a">2</div><div class="note">已驗證節省 NT$268K</div></div>
+<div class="card full"><div class="section">生產有效率｜計算鏈</div><div class="grid">
+<div><div class="label">時間稼動率</div><div class="value c">86.12%</div><div class="formula">有效工時 ÷（有效＋無效）</div></div>
+<div><div class="label">性能稼動率</div><div class="value a">76.85%</div><div class="formula">正式：標準工時＋標準換線 ÷ 實際工時＋換線<br>目前仍為 Validation</div></div>
+<div><div class="label">生產有效率</div><div class="value g">66.18%</div><div class="formula">時間稼動率 × 性能稼動率</div></div>
+<div><div class="label">OEE</div><div class="value">--</div><div class="formula">生產有效率 × 良品率；良率未載入不硬算。</div></div>
+</div></div>
+<div class="card full"><div class="section">今天最需要處理的3件事</div>
+<div class="issue"><b>CP-ASM-E 時間稼動偏低</b><p>78.4%，先拆 Top Loss 與等待原因。</p></div>
+<div class="issue"><b>NVA有效工時負荷偏高</b><p>約 9,068h，進一步拆 RC／RMA／CXM／CTO。</p></div>
+<div class="issue"><b>性能稼動率尚未完全驗證</b><p>補齊標準換線／實際換線 Master 後轉 Verified。</p></div>
+</div></div>
+</section>
+
+<section class="page" id="hours"><div class="grid">
+<div class="card"><div class="label">Paid／可用工時</div><div class="value">54,986.7h</div></div>
+<div class="card"><div class="label">有效工時</div><div class="value g">47,293.1h</div></div>
+<div class="card"><div class="label">無效工時</div><div class="value r">7,603.9h</div></div>
+<div class="card"><div class="label">報工覆蓋</div><div class="value c">100%</div></div>
+<div class="card full"><div class="section">工時結構</div><div class="stack"><div class="seg va" style="width:69.3%">VA</div><div class="seg nva" style="width:16.5%">NVA</div><div class="seg support" style="width:6.7%">Support</div><div class="seg idle" style="width:7.5%">Loss</div></div><div class="note">管理目的不是只回答「有沒有報工」，而是回答「人力時間花在哪裡、是否創造價值」。</div></div>
+</div></section>
+
+<section class="page" id="value"><div class="grid">
+<div class="card"><div class="label">VA增值有效工時</div><div class="value g">38,092.2h</div></div>
+<div class="card"><div class="label">NVA非增值有效工時</div><div class="value a">9,068.0h</div></div>
+<div class="card"><div class="label">Value Conversion</div><div class="value c">80.54%</div></div>
+<div class="card"><div class="label">工單Mapping覆蓋</div><div class="value c">97.11%</div></div>
+<div class="card full"><div class="section">VA／NVA 管理邏輯</div><div class="formula"><b>STD → VA；NSTD → NVA。</b><br>MES「有效工時」只代表時間有被使用，不代表有創造客戶價值。這是 FMIS 與一般效率看板最大的差異。</div></div>
+</div></section>
+
+<section class="page" id="eff"><div class="grid">
+<div class="card"><div class="label">時間稼動率</div><div class="value c">86.12%</div></div>
+<div class="card"><div class="label">性能稼動率</div><div class="value a">76.85%</div></div>
+<div class="card"><div class="label">生產有效率</div><div class="value g">66.18%</div></div>
+<div class="card"><div class="label">良率／OEE</div><div class="value">待串接</div></div>
+<div class="card full"><div class="section">線別效率風險</div><div class="scroll"><table><tr><th>線別</th><th>時間稼動</th><th>VA%</th><th>NVA%</th><th>Idle%</th></tr><tr><td>AS-ASM-A</td><td>91.2%</td><td>73.5%</td><td>16.2%</td><td>5.8%</td></tr><tr><td>AS-ASM-B</td><td>86.9%</td><td>68.4%</td><td>18.9%</td><td>8.0%</td></tr><tr><td>CP-ASM-E</td><td class="r">78.4%</td><td>56.8%</td><td class="a">28.1%</td><td class="r">13.6%</td></tr></table></div></div>
+</div></section>
+
+<section class="page" id="nstd"><div class="card"><div class="section">NSTD／重工／RMA 資源耗用</div><div class="scroll"><table><tr><th>前綴</th><th>類型</th><th>管理意義</th><th>示意工時</th></tr><tr><td>RC</td><td>NSTD</td><td>ECN／異常／客需重工</td><td>2,100h</td></tr><tr><td>RMA</td><td>NSTD</td><td>客戶退回重整</td><td>1,468h</td></tr><tr><td>CXM</td><td>NSTD</td><td>CP RMA</td><td>2,600h</td></tr><tr><td>CTO</td><td>NSTD</td><td>客製生產</td><td>1,800h</td></tr></table></div></div></section>
+
+<section class="page" id="cost"><div class="grid">
+<div class="card"><div class="label">2026/01–06 區間成本</div><div class="value">NT$54.32M</div></div>
+<div class="card"><div class="label">標準製工費率</div><div class="value c">23.49</div><div class="note">元／分</div></div>
+<div class="card full"><div class="section">部門用人費用</div><div class="scroll"><table><tr><th>部門</th><th>區間費用</th></tr><tr><td>生產部</td><td>NT$7,043,876</td></tr><tr><td>物流部</td><td>NT$2,184,000</td></tr><tr><td>品管課</td><td>NT$1,936,000</td></tr><tr><td>工程部</td><td>NT$2,476,000</td></tr></table></div></div>
+<div class="card full"><div class="section">月成本趨勢｜UI示意</div><div class="label">2026-04</div><div class="bar"><span style="width:78%"></span></div><div class="label">2026-05</div><div class="bar"><span style="width:93%"></span></div><div class="label">2026-06</div><div class="bar"><span style="width:84%"></span></div></div>
+</div></section>
+
+<section class="page" id="loss"><div class="card"><div class="section">Top Loss／標準損失成本</div><div class="scroll"><table><tr><th>Loss</th><th>Hours</th><th>Cost</th></tr><tr><td>無排程／等待</td><td>912h</td><td>NT$1.285M</td></tr><tr><td>整理環境／5S</td><td>463.9h</td><td>NT$654K</td></tr><tr><td>設備／測試異常</td><td>391h</td><td>NT$551K</td></tr><tr><td>缺料</td><td>356h</td><td>NT$502K</td></tr></table></div></div>
+<div class="card" style="margin-top:9px"><div class="section">責任矩陣</div><div class="issue"><b>Engineering</b><p>NVA + Loss → 標準資源成本 → 改善Owner</p></div><div class="issue"><b>Quality</b><p>品質異常／重工來源，與工單、異常類型交叉分析。</p></div><div class="issue"><b>SCM / Material</b><p>缺料／等待造成的資源耗損。</p></div></div></section>
+
+<section class="page" id="line"><div class="toolbar"><button onclick="pickLine('AS-ASM-A')">AS-ASM-A</button><button onclick="pickLine('AS-ASM-B')">AS-ASM-B</button><button onclick="pickLine('CP-ASM-E')">CP-ASM-E</button></div><div class="card"><div class="section" id="lineTitle">AS-ASM-A｜線別 Drill-down</div><div class="grid"><div><div class="label">時間稼動</div><div class="value c" id="l1">91.2%</div></div><div><div class="label">VA%</div><div class="value g" id="l2">73.5%</div></div><div><div class="label">NVA%</div><div class="value a" id="l3">16.2%</div></div><div><div class="label">Idle%</div><div class="value r" id="l4">5.8%</div></div></div><div class="formula">正式版這裡再往下鑽到：日期 → 工單 → 製程 → 異常 → 責任 → Cost → Action。</div></div></section>
+
+<section class="page" id="action"><div class="grid"><div class="card"><div class="label">Open</div><div class="value a">2</div></div><div class="card"><div class="label">Closed</div><div class="value g">1</div></div><div class="card"><div class="label">Potential Saving</div><div class="value">NT$486K</div></div><div class="card"><div class="label">Verified Saving</div><div class="value g">NT$268K</div></div><div class="card full"><div class="section">改善 Action</div><div class="issue action"><b>CP-ASM-E NVA改善 <span class="status">In Progress</span></b><p>Owner：MH / ENG｜Due：2026-08-31｜Baseline → Current → Saving → Verify</p></div><div class="issue action"><b>標準換線Master補齊 <span class="status">Open</span></b><p>Owner：Engineering / IE｜目標：讓性能稼動率由 Validation 轉 Verified。</p></div></div></div></section>
+
+<section class="page" id="validation"><div class="card"><div class="section">KPI Definition & Validation</div><div class="scroll"><table><tr><th>KPI</th><th>狀態</th><th>定義</th></tr><tr><td>時間稼動率</td><td class="g">Verified</td><td>有效÷有效+無效</td></tr><tr><td>性能稼動率</td><td class="a">Validation</td><td>標準時間÷實際時間</td></tr><tr><td>生產有效率</td><td class="a">Validation</td><td>時間×性能</td></tr><tr><td>OEE</td><td>Pending</td><td>時間×性能×良率</td></tr><tr><td>VA/NVA</td><td class="g">Verified</td><td>工單前綴Master</td></tr><tr><td>Cost</td><td class="c">Finance</td><td>GL成本／標準資源成本分開</td></tr></table></div></div></section>
+
+<section class="page" id="ai"><div class="card"><div class="section">智能製造助理｜UI預覽</div><div class="issue"><b>問：為什麼生產有效率只有66.18%？</b><p>因時間稼動率86.12%再乘性能稼動率76.85%。真正要改善不能只看有效工時，還需拆NVA與Loss。</p></div><div class="issue"><b>問：哪條線優先處理？</b><p>目前預覽資料指向 CP-ASM-E：時間稼動78.4%、NVA 28.1%、Idle 13.6%。</p></div><div class="formula">正式版：支援時間區間查詢、線別／工單追問、原因分析、Action建議、PPT主管報告。</div></div></section>
+
+<section class="page" id="settings"><div class="card"><div class="section">基本條件設定｜預覽</div><div class="formula">生產效率目標：85%<br>直通率目標：97%<br>標準直接人工費率：依財務Master<br>標準製造費率：依財務Master<br>標準製工費率：23.49元／分<br>工單分類：A/DA/TA/CM→STD/VA；CTO/QC/RC/XC/RMA/QT/RT/XT/CXM/CRM→NSTD/NVA</div><div class="note" style="margin-top:10px">手機預覽不寫回設定；正式筆電版才會儲存。</div></div></section>
+</main>
+
+<div class="bottomnav">
+<button class="active" data-page="home"><b>▣</b>戰情</button>
+<button data-page="value"><b>◇</b>價值</button>
+<button data-page="cost"><b>$</b>成本</button>
+<button data-page="loss"><b>⚠</b>Loss</button>
+<button data-page="action"><b>✓</b>Action</button>
+</div>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const lines={
+ 'AS-ASM-A':['91.2%','73.5%','16.2%','5.8%'],
+ 'AS-ASM-B':['86.9%','68.4%','18.9%','8.0%'],
+ 'CP-ASM-E':['78.4%','56.8%','28.1%','13.6%']
+};
+function pickLine(n){let v=lines[n];lineTitle.textContent=n+'｜線別 Drill-down';l1.textContent=v[0];l2.textContent=v[1];l3.textContent=v[2];l4.textContent=v[3]}
+</script>
+</body></html>
